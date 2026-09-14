@@ -1,0 +1,225 @@
+from pathlib import Path
+import sys
+from playwright.sync_api import sync_playwright
+
+
+BASE_URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3000"
+ARTIFACTS = Path("artifacts/qa")
+ARTIFACTS.mkdir(parents=True, exist_ok=True)
+AXE_SOURCE = Path("node_modules/axe-core/axe.min.js").read_text(encoding="utf-8")
+
+
+def assert_no_horizontal_overflow(page, label: str) -> None:
+    overflow = page.evaluate(
+        "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
+    )
+    offenders = page.evaluate(
+        """() => Array.from(document.querySelectorAll('body *'))
+        .map(el => ({ tag: el.tagName, cls: el.className?.toString?.() || '', rect: el.getBoundingClientRect() }))
+        .filter(item => item.rect.right > document.documentElement.clientWidth + 1 || item.rect.left < -1)
+        .slice(0, 12)
+        .map(item => ({ tag: item.tag, cls: item.cls, left: item.rect.left, right: item.rect.right, width: item.rect.width }))"""
+    )
+    assert overflow <= 1, f"{label}: horizontal overflow of {overflow}px; offenders: {offenders}"
+
+
+def assert_images_loaded(page, label: str) -> None:
+    broken = page.locator("img").evaluate_all(
+        "imgs => imgs.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.src)"
+    )
+    assert not broken, f"{label}: broken images: {broken}"
+
+
+def assert_visible_images_loaded(page, label: str) -> None:
+    broken = page.locator("img").evaluate_all(
+        """imgs => imgs.filter(img => {
+          const rect = img.getBoundingClientRect();
+          const visible = rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+          return visible && (!img.complete || img.naturalWidth === 0);
+        }).map(img => img.src)"""
+    )
+    assert not broken, f"{label}: broken visible images: {broken}"
+
+
+def load_lazy_images(page) -> None:
+    height = page.evaluate("() => document.documentElement.scrollHeight")
+    for y in range(0, height, 650):
+        page.evaluate("position => window.scrollTo(0, position)", y)
+        page.wait_for_timeout(60)
+    page.evaluate("() => window.scrollTo(0, 0)")
+    page.wait_for_timeout(120)
+
+
+def assert_touch_targets(page, label: str) -> None:
+    too_small = page.locator(
+        ".button, .mobile-menu summary, input, select, .product-action, .clear-filters"
+    ).evaluate_all(
+        """elements => elements
+        .filter(el => {
+          const style = getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+        })
+        .map(el => {
+          const rect = el.getBoundingClientRect();
+          return { text: (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 50), width: rect.width, height: rect.height };
+        })
+        .filter(item => item.width < 44 || item.height < 44)"""
+    )
+    assert not too_small, f"{label}: touch targets below 44px: {too_small}"
+
+
+def assert_navigation_breakpoint(page, width: int, label: str) -> None:
+    mobile_menu = page.locator(".mobile-menu")
+    desktop_nav = page.locator(".desktop-nav")
+    if width <= 900:
+        assert mobile_menu.is_visible(), f"{label}: mobile menu is hidden"
+        assert not desktop_nav.is_visible(), f"{label}: desktop navigation should be hidden"
+    else:
+        assert not mobile_menu.is_visible(), f"{label}: mobile menu should be hidden"
+        assert desktop_nav.is_visible(), f"{label}: desktop navigation is hidden"
+
+
+def assert_wcag_aa(page, label: str) -> None:
+    page.add_script_tag(content=AXE_SOURCE)
+    results = page.evaluate(
+        """async () => await axe.run(document, {
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }
+        })"""
+    )
+    violations = [
+        {
+            "id": item["id"],
+            "impact": item["impact"],
+            "nodes": [node["target"] for node in item["nodes"][:5]],
+        }
+        for item in results["violations"]
+    ]
+    assert not violations, f"{label}: WCAG violations: {violations}"
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(headless=True)
+    console_errors: list[str] = []
+
+    desktop = browser.new_page(viewport={"width": 1440, "height": 1000})
+    desktop.on(
+        "console",
+        lambda message: console_errors.append(message.text)
+        if message.type == "error"
+        else None,
+    )
+    desktop.goto(BASE_URL)
+    desktop.wait_for_load_state("networkidle")
+    assert desktop.title() == "VIALCAMPO 44 | Servicio Oficial VIGIA"
+    assert desktop.get_by_role("heading", name="Mecánica para seguir trabajando.").is_visible()
+    assert desktop.get_by_text("Servicio oficial VIGIA", exact=True).is_visible()
+    assert desktop.locator(".product-card").count() == 4
+    assert "PENDIENTE_DE_CONTENIDO" in desktop.locator("#contacto").inner_text()
+    assert desktop.locator(".map-live iframe").is_visible()
+    footer_address = desktop.locator(".footer-address")
+    assert footer_address.is_visible()
+    assert footer_address.inner_text().strip() == "Av. 44 3017, La Plata"
+    footer_map_href = footer_address.get_attribute("href") or ""
+    assert "google.com/maps" in footer_map_href or "maps.app.goo.gl" in footer_map_href
+    contact_address = desktop.locator("#contacto .contact-data div").filter(has_text="Dirección").locator("dd")
+    assert contact_address.inner_text().strip() == "Av. 44 3017, La Plata"
+    footer_email = desktop.locator(".footer-email")
+    assert footer_email.is_visible()
+    assert footer_email.get_attribute("href") == "mailto:Vialcampo44@gmail.com"
+    assert "$" not in desktop.locator("main").inner_text()
+    load_lazy_images(desktop)
+    assert_images_loaded(desktop, "desktop home")
+    assert_no_horizontal_overflow(desktop, "desktop home")
+    assert_wcag_aa(desktop, "desktop home")
+    desktop.screenshot(path=str(ARTIFACTS / "home-desktop.png"), full_page=True)
+
+    health = desktop.request.get(f"{BASE_URL}/api/health")
+    assert health.ok and health.json()["status"] == "ok"
+    robots = desktop.request.get(f"{BASE_URL}/robots.txt")
+    assert robots.ok and "Disallow: /" in robots.text()
+    sitemap = desktop.request.get(f"{BASE_URL}/sitemap.xml")
+    assert sitemap.ok and "<url>" not in sitemap.text()
+
+    desktop.goto(f"{BASE_URL}/catalogo")
+    desktop.wait_for_load_state("networkidle")
+    assert desktop.get_by_role("heading", name="Catálogo técnico", exact=True).is_visible()
+    assert desktop.locator(".product-card").count() == 6
+    desktop.get_by_placeholder("Ej.: NM 344").fill("NM 344")
+    assert desktop.locator(".product-card").count() == 1
+    assert "q=NM+344" in desktop.url
+    desktop.get_by_placeholder("Ej.: NM 344").fill("pieza inexistente")
+    assert desktop.get_by_role("heading", name="No encontramos un repuesto con esos filtros.").is_visible()
+    desktop.get_by_role("button", name="Ver todos los repuestos").click()
+    assert desktop.locator(".product-card").count() == 6
+    load_lazy_images(desktop)
+    assert_images_loaded(desktop, "desktop catalog")
+    assert_no_horizontal_overflow(desktop, "desktop catalog")
+    assert_wcag_aa(desktop, "desktop catalog")
+    desktop.screenshot(path=str(ARTIFACTS / "catalog-desktop.png"), full_page=True)
+
+    mobile = browser.new_page(viewport={"width": 375, "height": 812})
+    mobile.on(
+        "console",
+        lambda message: console_errors.append(message.text)
+        if message.type == "error"
+        else None,
+    )
+    mobile.goto(BASE_URL)
+    mobile.wait_for_load_state("networkidle")
+    assert mobile.get_by_role("heading", name="Mecánica para seguir trabajando.").is_visible()
+    mobile.get_by_text("Menú", exact=True).click()
+    assert mobile.get_by_role("navigation", name="Navegación móvil").is_visible()
+    mobile.get_by_text("Menú", exact=True).click()
+    load_lazy_images(mobile)
+    assert_no_horizontal_overflow(mobile, "mobile home")
+    assert_images_loaded(mobile, "mobile home")
+    assert_wcag_aa(mobile, "mobile home")
+    mobile.screenshot(path=str(ARTIFACTS / "home-mobile.png"), full_page=True)
+
+    narrow = browser.new_page(viewport={"width": 320, "height": 720})
+    narrow.goto(f"{BASE_URL}/catalogo?category=calibracion")
+    narrow.wait_for_load_state("networkidle")
+    assert narrow.locator(".product-card").count() == 2
+    assert_no_horizontal_overflow(narrow, "320px catalog")
+
+    responsive_matrix = [
+        (320, 720),
+        (360, 800),
+        (390, 844),
+        (412, 915),
+        (430, 932),
+        (768, 1024),
+        (1024, 900),
+    ]
+
+    for width, height in responsive_matrix:
+        responsive = browser.new_page(viewport={"width": width, "height": height})
+        responsive.on(
+            "console",
+            lambda message: console_errors.append(message.text)
+            if message.type == "error"
+            else None,
+        )
+
+        responsive.goto(BASE_URL)
+        responsive.wait_for_load_state("networkidle")
+        assert_navigation_breakpoint(responsive, width, f"{width}px home")
+        assert_touch_targets(responsive, f"{width}px home")
+        assert_no_horizontal_overflow(responsive, f"{width}px home")
+        assert_visible_images_loaded(responsive, f"{width}px home above fold")
+        if width in (320, 768, 1024):
+            responsive.screenshot(path=str(ARTIFACTS / f"home-{width}px.png"))
+
+        responsive.goto(f"{BASE_URL}/catalogo")
+        responsive.wait_for_load_state("networkidle")
+        assert_navigation_breakpoint(responsive, width, f"{width}px catalog")
+        assert_touch_targets(responsive, f"{width}px catalog")
+        assert_no_horizontal_overflow(responsive, f"{width}px catalog")
+        assert responsive.locator(".product-card").count() == 6
+        responsive.close()
+
+    assert not console_errors, f"Browser console errors: {console_errors}"
+    browser.close()
+
+print("QA_OK WCAG 2.2 AA, 320-1440px home/catalog, touch targets, filters, URL state, images and overflow")
