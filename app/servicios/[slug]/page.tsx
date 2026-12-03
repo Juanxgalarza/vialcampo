@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { ArrowLeft, CheckCircle2, Mail, MessageCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { business, emailHref, whatsappHref } from "@/content/business";
 import { services } from "@/content/site";
 
@@ -123,7 +124,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </ul>
             <div className="product-detail-actions">
               <a className="button button-primary" href={serviceWhatsappHref} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" size={20} /> Consultar por WhatsApp
+                <WhatsappIcon width={20} height={20} /> Consultar por WhatsApp
               </a>
               {serviceEmailHref && (
                 <a className="button button-outline" href={serviceEmailHref}>

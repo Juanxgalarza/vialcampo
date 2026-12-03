@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { ArrowLeft, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Mail, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { business, emailHref, whatsappHref } from "@/content/business";
 import { products } from "@/content/site";
 
@@ -127,7 +128,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
             <div className="product-detail-actions">
               <a className="button button-primary" href={productWhatsappHref} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" size={20} /> Consultar por WhatsApp
+                <WhatsappIcon width={20} height={20} /> Consultar por WhatsApp
               </a>
               {productEmailHref && (
                 <a className="button button-outline" href={productEmailHref}>

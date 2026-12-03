@@ -5,7 +5,6 @@ import {
   Clock3,
   Mail,
   MapPin,
-  MessageCircle,
   Route,
   Settings2,
   ShieldCheck,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { ProductCard } from "@/components/product-card";
 import { ContactToast } from "@/components/contact-toast";
 import { ServiceCards } from "@/components/service-cards";
@@ -41,10 +41,10 @@ const partnerBrands = [
     height: 280,
   },
   {
-    name: "Servicio Oficial COLVEN",
-    logo: "/assets/site/brand/partners/colven-logo.webp",
+    name: "COLVEN",
+    logo: "/assets/site/brand/partners/colven-logo-short.webp",
     className: "brand-track-logo-colven",
-    width: 1400,
+    width: 408,
     height: 83,
   },
   {
@@ -211,8 +211,13 @@ export default function HomePage() {
               vehículos de trabajo.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" href={heroContactHref}>
-                <MessageCircle aria-hidden="true" size={20} /> Consultar
+              <Link
+                className="button button-primary"
+                href={heroContactHref}
+                target={heroContactHref.startsWith("https://") ? "_blank" : undefined}
+                rel={heroContactHref.startsWith("https://") ? "noreferrer" : undefined}
+              >
+                <WhatsappIcon width={20} height={20} /> Consultar
               </Link>
               <Link className="button button-ghost" href="#servicios">
                 Ver servicios <ArrowRight aria-hidden="true" size={19} />
@@ -257,11 +262,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="brand-track" aria-labelledby="brand-track-title">
-          <div className="brand-track-heading page-shell">
-            <span aria-hidden="true" />
-            <p id="brand-track-title">Marcas y sistemas que acompañamos</p>
-          </div>
+        <section className="brand-track" aria-label="Marcas y sistemas que acompañamos">
           <div className="brand-track-viewport">
             <div className="brand-track-rail">
               {[0, 1].map((groupIndex) => (
@@ -337,7 +338,9 @@ export default function HomePage() {
                 <li><Wrench aria-hidden="true" /> Revisión y servicio del sistema</li>
               </ul>
               <div className="vigia-actions">
-                <Link className="button button-light" href={vigiaWhatsappHref} target="_blank" rel="noreferrer">Consultar por VIGIA</Link>
+                <Link className="button button-light" href={vigiaWhatsappHref} target="_blank" rel="noreferrer">
+                  <WhatsappIcon width={20} height={20} /> Consultar por VIGIA
+                </Link>
                 <Link className="text-link-light" href="/catalogo?category=calibracion">
                   Ver repuestos <ArrowRight aria-hidden="true" size={18} />
                 </Link>
@@ -470,7 +473,7 @@ export default function HomePage() {
               <div className="contact-channel-actions" aria-label="Canales para realizar una consulta">
                 {contactWhatsappHref && (
                   <a className="contact-channel contact-channel-whatsapp" href={contactWhatsappHref} target="_blank" rel="noreferrer">
-                    <MessageCircle aria-hidden="true" /> Escribir por WhatsApp
+                    <WhatsappIcon /> Escribir por WhatsApp
                   </a>
                 )}
                 {contactEmailHref && (
@@ -492,7 +495,7 @@ export default function HomePage() {
               )}
               <dl className="contact-data">
                 <div>
-                  <dt><MessageCircle /> WhatsApp</dt>
+                  <dt><WhatsappIcon /> WhatsApp</dt>
                   <dd>
                     {contactWhatsappHref ? (
                       <a href={contactWhatsappHref} target="_blank" rel="noreferrer">

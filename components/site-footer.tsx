@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { business, whatsappHref } from "@/content/business";
 
 export function SiteFooter() {
@@ -34,7 +35,7 @@ export function SiteFooter() {
           )}
           {footerWhatsappHref && business.phoneDisplay && (
             <a className="footer-whatsapp" href={footerWhatsappHref} target="_blank" rel="noreferrer">
-              <MessageCircle aria-hidden="true" /> {business.phoneDisplay}
+              <WhatsappIcon /> {business.phoneDisplay}
             </a>
           )}
         </div>

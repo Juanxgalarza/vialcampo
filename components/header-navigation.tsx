@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 
 const navItems = [
   { href: "/#servicios", label: "Servicios", sectionId: "servicios" },
@@ -77,8 +78,13 @@ export function HeaderNavigation({ contactHref }: { contactHref: string }) {
         {navItems.map(renderNavLink)}
       </nav>
 
-      <Link className="button button-small header-cta" href={contactHref}>
-        Consultar
+      <Link
+        className="button button-small header-cta"
+        href={contactHref}
+        target={contactHref.startsWith("https://") ? "_blank" : undefined}
+        rel={contactHref.startsWith("https://") ? "noreferrer" : undefined}
+      >
+        <WhatsappIcon width={18} height={18} /> Consultar
       </Link>
 
       <details className="mobile-menu" ref={mobileMenuRef}>
@@ -90,7 +96,7 @@ export function HeaderNavigation({ contactHref }: { contactHref: string }) {
             target={contactHref.startsWith("https://") ? "_blank" : undefined}
             rel={contactHref.startsWith("https://") ? "noreferrer" : undefined}
           >
-            WhatsApp
+            <WhatsappIcon width={18} height={18} /> WhatsApp
           </Link>
         </nav>
       </details>

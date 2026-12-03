@@ -406,34 +406,9 @@ a {
   border-bottom: 1px solid var(--line);
 }
 
-.brand-track-heading {
-  min-height: 62px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.brand-track-heading > span {
-  width: 34px;
-  height: 4px;
-  flex: 0 0 auto;
-  background: var(--green);
-}
-
-.brand-track-heading p {
-  margin: 0;
-  color: var(--blue);
-  font-family: var(--display);
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .brand-track-viewport {
-  padding-block: 22px 29px;
+  padding-block: 25px;
   overflow: hidden;
-  border-top: 1px solid var(--line);
 }
 
 .brand-track-rail {
@@ -2256,6 +2231,9 @@ a {
   .mobile-menu nav a {
     min-height: 46px;
     padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: var(--blue);
     border-bottom: 1px solid var(--line);
     font-weight: 700;
@@ -2386,12 +2364,8 @@ a {
     --brand-track-gap: 48px;
   }
 
-  .brand-track-heading {
-    min-height: 56px;
-  }
-
   .brand-track-viewport {
-    padding-block: 18px 22px;
+    padding-block: 20px;
   }
 
   .brand-track-item {

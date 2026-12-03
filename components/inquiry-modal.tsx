@@ -1,9 +1,10 @@
 "use client";
 
-import { Mail, MessageCircle, X } from "lucide-react";
+import { Mail, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 
 export type InquiryModalItem = {
   id: string;
@@ -112,7 +113,7 @@ export function InquiryModal({
           <div className="inquiry-modal-actions">
             {item.whatsappHref && (
               <a className="inquiry-modal-whatsapp" href={item.whatsappHref} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" /> WhatsApp
+                <WhatsappIcon /> WhatsApp
               </a>
             )}
             {item.emailHref && (

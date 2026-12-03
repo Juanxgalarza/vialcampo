@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { CatalogClient } from "@/components/catalog-client";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { business, emailHref, whatsappHref } from "@/content/business";
@@ -105,7 +106,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
               <h2>Una foto y el código pueden ser suficientes.</h2>
             </div>
             <Link className="button button-light" href={catalogWhatsappHref} target="_blank" rel="noreferrer">
-              <MessageCircle aria-hidden="true" size={20} /> Consultar
+              <WhatsappIcon width={20} height={20} /> Consultar
             </Link>
           </div>
         </section>

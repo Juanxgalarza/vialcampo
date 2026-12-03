@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import type { Product } from "@/content/site";
 
 export function ProductCard({
@@ -49,7 +50,7 @@ export function ProductCard({
             target={isExternalContact ? "_blank" : undefined}
             rel={isExternalContact ? "noreferrer" : undefined}
           >
-            Consultar disponibilidad <ArrowUpRight aria-hidden="true" size={18} />
+            Consultar disponibilidad <WhatsappIcon width={18} height={18} />
           </Link>
         )}
       </div>

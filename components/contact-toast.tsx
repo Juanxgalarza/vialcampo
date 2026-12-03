@@ -1,7 +1,8 @@
 "use client";
 
-import { Mail, MessageCircle, Wrench, X } from "lucide-react";
+import { Mail, Wrench, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 
 type ContactToastProps = {
   emailHref: string | null;
@@ -57,7 +58,7 @@ export function ContactToast({ emailHref, whatsappHref }: ContactToastProps) {
       <div className="contact-toast-actions">
         {whatsappHref && (
           <a href={whatsappHref} target="_blank" rel="noreferrer">
-            <MessageCircle aria-hidden="true" />
+            <WhatsappIcon />
             <span className="contact-toast-action-long">Escribir por </span>WhatsApp
           </a>
         )}
