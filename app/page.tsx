@@ -501,7 +501,22 @@ export default function HomePage() {
                     ) : "A confirmar"}
                   </dd>
                 </div>
-                <div><dt><MapPin /> Dirección</dt><dd>{business.addressDisplay || "A confirmar"}</dd></div>
+                <div className="contact-data-location">
+                  <dt><MapPin /> Dirección</dt>
+                  <dd>
+                    {business.mapsUrl ? (
+                      <a
+                        className="contact-data-location-link"
+                        href={business.mapsUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Abrir ${business.addressDisplay} en Google Maps`}
+                      >
+                        {business.addressDisplay}
+                      </a>
+                    ) : business.addressDisplay || "A confirmar"}
+                  </dd>
+                </div>
                 <div><dt><Clock3 /> Horarios</dt><dd>{business.openingHours ?? "A confirmar"}</dd></div>
                 {business.email && <div><dt><Mail /> Correo</dt><dd><a href={contactEmailHref ?? `mailto:${business.email}`}>{business.email}</a></dd></div>}
               </dl>

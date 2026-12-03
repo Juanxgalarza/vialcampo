@@ -1810,6 +1810,35 @@ a {
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
+.contact-data-location {
+  position: relative;
+  margin-inline: -14px;
+  padding-inline: 14px !important;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.contact-data-location:hover,
+.contact-data-location:focus-within {
+  background: rgba(255, 255, 255, 0.07);
+  border-bottom-color: rgba(112, 212, 141, 0.58);
+}
+
+.contact-data-location-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.contact-data-location-link:focus-visible {
+  outline: none;
+}
+
+.contact-data-location:focus-within {
+  outline: 3px solid #70d48d;
+  outline-offset: 2px;
+}
+
 .contact-data dt {
   display: flex;
   align-items: center;
