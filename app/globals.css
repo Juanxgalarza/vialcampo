@@ -263,10 +263,7 @@ a {
   position: relative;
   flex: 0 0 auto;
   width: 68px;
-  aspect-ratio: 15 / 7;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: white;
+  aspect-ratio: 25 / 8;
 }
 
 .hero-service-logo img {

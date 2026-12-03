@@ -178,7 +178,7 @@ export default function HomePage() {
               <span>Servicio oficial VIGIA</span>
               <span className="hero-service-logo" aria-hidden="true">
                 <Image
-                  src="/assets/site/brand/vigia-logo.webp"
+                  src="/assets/site/brand/vigia-logo-transparent.png"
                   alt=""
                   fill
                   sizes="68px"
