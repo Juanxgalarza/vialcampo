@@ -152,11 +152,11 @@ with sync_playwright() as playwright:
     assert contact_hours.inner_text().strip() == OPENING_HOURS
     footer_address = desktop.locator(".footer-address")
     assert footer_address.is_visible()
-    assert footer_address.inner_text().strip() == "Av. 44 3017, La Plata"
+    assert footer_address.inner_text().strip() == "Av. 44 3011, La Plata"
     footer_map_href = footer_address.get_attribute("href") or ""
     assert "google.com/maps" in footer_map_href or "maps.app.goo.gl" in footer_map_href
     contact_address = desktop.locator("#contacto .contact-data div").filter(has_text="Dirección").locator("dd")
-    assert contact_address.inner_text().strip() == "Av. 44 3017, La Plata"
+    assert contact_address.inner_text().strip() == "Av. 44 3011, La Plata"
     footer_email = desktop.locator(".footer-email")
     assert footer_email.is_visible()
     assert footer_email.get_attribute("href") == "mailto:Vialcampo44@gmail.com"

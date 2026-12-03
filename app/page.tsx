@@ -32,6 +32,36 @@ import { products, services } from "@/content/site";
 export const dynamic = "force-dynamic";
 
 const featuredProducts = products.filter((product) => product.featured).slice(0, 4);
+const partnerBrands = [
+  {
+    name: "VIGIA",
+    logo: "/assets/site/brand/vigia-logo.webp",
+    className: "brand-track-logo-vigia",
+    width: 600,
+    height: 280,
+  },
+  {
+    name: "Servicio Oficial COLVEN",
+    logo: "/assets/site/brand/partners/colven-logo.webp",
+    className: "brand-track-logo-colven",
+    width: 1400,
+    height: 83,
+  },
+  {
+    name: "IVECO",
+    logo: "/assets/site/brand/partners/IVECO_Logo_RGB_web.jpg",
+    className: "brand-track-logo-iveco",
+    width: 2010,
+    height: 326,
+  },
+  {
+    name: "FIAT",
+    logo: "/assets/site/brand/partners/fiat-logo.svg",
+    className: "brand-track-logo-fiat",
+    width: 556,
+    height: 421,
+  },
+];
 const faqItems = [
   {
     question: "¿VIALCAMPO 44 es servicio oficial VIGIA?",
@@ -46,7 +76,7 @@ const faqItems = [
   {
     question: "¿Dónde está el taller?",
     answer:
-      "Estamos en Av. 44 3017, Lisandro Olmos, La Plata, Provincia de Buenos Aires.",
+      "Estamos en Av. 44 3011, Lisandro Olmos, La Plata, Provincia de Buenos Aires.",
   },
   {
     question: "¿Cuál es el horario de atención?",
@@ -224,6 +254,37 @@ export default function HomePage() {
           <div>
             <Settings2 aria-hidden="true" />
             <span><strong>Repuestos</strong> Consulta por compatibilidad</span>
+          </div>
+        </section>
+
+        <section className="brand-track" aria-labelledby="brand-track-title">
+          <div className="brand-track-heading page-shell">
+            <span aria-hidden="true" />
+            <p id="brand-track-title">Marcas y sistemas que acompañamos</p>
+          </div>
+          <div className="brand-track-viewport">
+            <div className="brand-track-rail">
+              {[0, 1].map((groupIndex) => (
+                <div
+                  className="brand-track-group"
+                  aria-hidden={groupIndex === 1 ? true : undefined}
+                  key={groupIndex}
+                >
+                  {partnerBrands.map((brand) => (
+                    <div className="brand-track-item" key={`${groupIndex}-${brand.name}`}>
+                      <Image
+                        className={brand.className}
+                        src={brand.logo}
+                        alt={groupIndex === 0 ? brand.name : ""}
+                        width={brand.width}
+                        height={brand.height}
+                        sizes="(max-width: 700px) 180px, 240px"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

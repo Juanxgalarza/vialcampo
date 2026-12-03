@@ -399,6 +399,103 @@ a {
   text-transform: uppercase;
 }
 
+.brand-track {
+  --brand-track-gap: clamp(72px, 8vw, 132px);
+  overflow: hidden;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-track-heading {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-track-heading > span {
+  width: 34px;
+  height: 4px;
+  flex: 0 0 auto;
+  background: var(--green);
+}
+
+.brand-track-heading p {
+  margin: 0;
+  color: var(--blue);
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.brand-track-viewport {
+  padding-block: 22px 29px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.brand-track-rail {
+  width: max-content;
+  display: flex;
+  animation: brand-track-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.brand-track:hover .brand-track-rail {
+  animation-play-state: paused;
+}
+
+.brand-track-group {
+  padding-right: var(--brand-track-gap);
+  display: flex;
+  align-items: center;
+  gap: var(--brand-track-gap);
+}
+
+.brand-track-item {
+  width: clamp(185px, 19vw, 270px);
+  height: 74px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.brand-track-item img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 66px;
+  object-fit: contain;
+}
+
+.brand-track-item .brand-track-logo-vigia {
+  max-width: 178px;
+  max-height: 70px;
+}
+
+.brand-track-item .brand-track-logo-colven {
+  width: 270px;
+  max-width: 100%;
+}
+
+.brand-track-item .brand-track-logo-iveco {
+  width: 230px;
+}
+
+.brand-track-item .brand-track-logo-fiat {
+  max-width: 93px;
+  max-height: 70px;
+}
+
+@keyframes brand-track-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .section-heading h2,
 .vigia-copy h2,
 .about-content h2,
@@ -2252,6 +2349,40 @@ a {
     font-size: 16px;
   }
 
+  .brand-track {
+    --brand-track-gap: 48px;
+  }
+
+  .brand-track-heading {
+    min-height: 56px;
+  }
+
+  .brand-track-viewport {
+    padding-block: 18px 22px;
+  }
+
+  .brand-track-item {
+    width: 170px;
+    height: 62px;
+  }
+
+  .brand-track-item img {
+    max-height: 55px;
+  }
+
+  .brand-track-item .brand-track-logo-colven {
+    width: 210px;
+  }
+
+  .brand-track-item .brand-track-logo-iveco {
+    width: 170px;
+  }
+
+  .brand-track-item .brand-track-logo-fiat {
+    max-width: 78px;
+    max-height: 56px;
+  }
+
   .page-shell,
   .header-inner {
     width: calc(100% - 28px);
@@ -2478,6 +2609,20 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .brand-track-viewport {
+    overflow-x: auto;
+  }
+
+  .brand-track-rail {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .brand-track-group[aria-hidden="true"] {
+    display: none;
   }
 
   *,
