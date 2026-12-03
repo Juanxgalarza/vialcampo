@@ -254,6 +254,25 @@ a {
   color: #70d48d;
 }
 
+.hero-service-eyebrow {
+  flex-wrap: nowrap;
+  width: fit-content;
+}
+
+.hero-service-logo {
+  position: relative;
+  flex: 0 0 auto;
+  width: 68px;
+  aspect-ratio: 15 / 7;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: white;
+}
+
+.hero-service-logo img {
+  object-fit: contain;
+}
+
 .hero h1,
 .section-heading h2,
 .vigia-copy h2,
@@ -2417,6 +2436,15 @@ a {
 
   .hero-copy {
     padding: 64px 22px 70px;
+  }
+
+  .hero-service-eyebrow {
+    gap: 7px;
+    letter-spacing: 0.11em;
+  }
+
+  .hero-service-logo {
+    width: 58px;
   }
 
   .hero h1 {

@@ -173,8 +173,17 @@ export default function HomePage() {
       <main>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow eyebrow-light">
-              <BadgeCheck aria-hidden="true" size={18} /> Servicio oficial VIGIA
+            <p className="eyebrow eyebrow-light hero-service-eyebrow">
+              <BadgeCheck aria-hidden="true" size={18} />
+              <span>Servicio oficial VIGIA</span>
+              <span className="hero-service-logo" aria-hidden="true">
+                <Image
+                  src="/assets/site/brand/vigia-logo.webp"
+                  alt=""
+                  fill
+                  sizes="68px"
+                />
+              </span>
             </p>
             <h1 id="hero-title">Mecánica para seguir trabajando.</h1>
             <p className="hero-lede">
