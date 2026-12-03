@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { BrandTrack } from "@/components/brand-track";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { ProductCard } from "@/components/product-card";
 import { ContactToast } from "@/components/contact-toast";
@@ -32,36 +33,6 @@ import { products, services } from "@/content/site";
 export const dynamic = "force-dynamic";
 
 const featuredProducts = products.filter((product) => product.featured).slice(0, 4);
-const partnerBrands = [
-  {
-    name: "VIGIA",
-    logo: "/assets/site/brand/vigia-logo.webp",
-    className: "brand-track-logo-vigia",
-    width: 600,
-    height: 280,
-  },
-  {
-    name: "COLVEN",
-    logo: "/assets/site/brand/partners/colven-logo-short.webp",
-    className: "brand-track-logo-colven",
-    width: 408,
-    height: 83,
-  },
-  {
-    name: "IVECO",
-    logo: "/assets/site/brand/partners/IVECO_Logo_RGB_web.jpg",
-    className: "brand-track-logo-iveco",
-    width: 2010,
-    height: 326,
-  },
-  {
-    name: "FIAT",
-    logo: "/assets/site/brand/partners/fiat-logo.svg",
-    className: "brand-track-logo-fiat",
-    width: 556,
-    height: 421,
-  },
-];
 const faqItems = [
   {
     question: "¿VIALCAMPO 44 es servicio oficial VIGIA?",
@@ -225,6 +196,7 @@ export default function HomePage() {
             </div>
             <p className="hero-note">Atención técnica con compatibilidad verificada antes de cotizar.</p>
           </div>
+          <BrandTrack className="brand-track-mobile" />
           <div className="hero-visual">
             <picture>
               <source
@@ -262,32 +234,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="brand-track" aria-label="Marcas y sistemas que acompañamos">
-          <div className="brand-track-viewport">
-            <div className="brand-track-rail">
-              {[0, 1].map((groupIndex) => (
-                <div
-                  className="brand-track-group"
-                  aria-hidden={groupIndex === 1 ? true : undefined}
-                  key={groupIndex}
-                >
-                  {partnerBrands.map((brand) => (
-                    <div className="brand-track-item" key={`${groupIndex}-${brand.name}`}>
-                      <Image
-                        className={brand.className}
-                        src={brand.logo}
-                        alt={groupIndex === 0 ? brand.name : ""}
-                        width={brand.width}
-                        height={brand.height}
-                        sizes="(max-width: 700px) 180px, 240px"
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <BrandTrack className="brand-track-desktop" />
 
         <section className="section services-section page-shell" id="servicios">
           <div className="section-heading split-heading">

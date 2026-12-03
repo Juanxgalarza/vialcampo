@@ -406,6 +406,10 @@ a {
   border-bottom: 1px solid var(--line);
 }
 
+.brand-track-mobile {
+  display: none;
+}
+
 .brand-track-viewport {
   padding-block: 25px;
   overflow: hidden;
@@ -2248,6 +2252,14 @@ a {
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
+  }
+
+  .brand-track-mobile {
+    display: block;
+  }
+
+  .brand-track-desktop {
+    display: none;
   }
 
   .hero-copy {
