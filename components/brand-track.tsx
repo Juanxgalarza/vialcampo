@@ -23,11 +23,11 @@ const partnerBrands = [
     height: 326,
   },
   {
-    name: "FIAT",
-    logo: "/assets/site/brand/partners/fiat-logo.svg",
+    name: "FIAT Repuestos",
+    logo: "/assets/site/brand/partners/fiat-repuestos-logo.png",
     className: "brand-track-logo-fiat",
-    width: 556,
-    height: 421,
+    width: 694,
+    height: 152,
   },
 ];
 
