@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { business, isIndexableDeployment } from "@/content/business";
-import { products } from "@/content/site";
+import { products, services } from "@/content/site";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.72,
       images: [`${business.siteUrl}${product.image}`],
+    })),
+    ...services.map((service) => ({
+      url: `${business.siteUrl}/servicios/${service.id}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.86,
+      images: [`${business.siteUrl}${service.image}`],
     })),
   ];
 }

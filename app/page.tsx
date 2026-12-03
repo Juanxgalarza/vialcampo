@@ -239,6 +239,14 @@ export default function HomePage() {
             </p>
           </div>
           <ServiceCards services={serviceCards} />
+          <nav className="service-index-links" aria-label="Información detallada de servicios">
+            <span>Conocé cada servicio:</span>
+            {services.map((service) => (
+              <Link href={`/servicios/${service.id}`} key={service.id}>
+                {service.name} <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+            ))}
+          </nav>
         </section>
 
         <section className="vigia-section" id="vigia">

@@ -56,6 +56,7 @@ export function ServiceCards({ services }: { services: ServiceCardItem[] }) {
           details: selected.details,
           whatsappHref: selected.whatsappHref,
           emailHref: selected.emailHref,
+          detailHref: `/servicios/${selected.id}`,
         } : null}
         onClose={closeModal}
       />
