@@ -42,20 +42,29 @@ export function ContactToast({ emailHref, whatsappHref }: ContactToastProps) {
       <div className="contact-toast-heading">
         <span className="contact-toast-icon" aria-hidden="true"><Wrench /></span>
         <div>
-          <span>¿Necesitás una consulta técnica?</span>
+          <span className="contact-toast-kicker">¿Necesitás una consulta técnica?</span>
           <strong>Hablemos de tu vehículo.</strong>
         </div>
       </div>
-      <p>Contanos qué necesitás y te orientamos sobre el servicio o repuesto adecuado.</p>
+      <p>
+        <span className="contact-toast-copy-desktop">
+          Contanos qué necesitás y te orientamos sobre el servicio o repuesto adecuado.
+        </span>
+        <span className="contact-toast-copy-mobile">
+          Contanos qué necesitás y te orientamos.
+        </span>
+      </p>
       <div className="contact-toast-actions">
         {whatsappHref && (
           <a href={whatsappHref} target="_blank" rel="noreferrer">
-            <MessageCircle aria-hidden="true" /> Escribir por WhatsApp
+            <MessageCircle aria-hidden="true" />
+            <span className="contact-toast-action-long">Escribir por </span>WhatsApp
           </a>
         )}
         {emailHref && (
           <a href={emailHref}>
-            <Mail aria-hidden="true" /> Enviar un email
+            <Mail aria-hidden="true" />
+            <span className="contact-toast-action-long">Enviar un </span>email
           </a>
         )}
       </div>
