@@ -9,7 +9,7 @@ const required = [
   { name: "VIALCAMPO_OPENING_HOURS", value: process.env.VIALCAMPO_OPENING_HOURS ?? verifiedBusiness.openingHours },
   { name: "VIALCAMPO_MAPS_URL", value: process.env.VIALCAMPO_MAPS_URL ?? verifiedBusiness.mapsUrl },
   { name: "VIALCAMPO_MAPS_EMBED_URL", value: process.env.VIALCAMPO_MAPS_EMBED_URL ?? verifiedBusiness.mapsEmbedUrl },
-  { name: "VIALCAMPO_SITE_URL", value: process.env.VIALCAMPO_SITE_URL },
+  { name: "VIALCAMPO_SITE_URL", value: process.env.VIALCAMPO_SITE_URL ?? verifiedBusiness.siteUrl },
 ];
 
 const missing = required.filter((item) => !item.value?.trim());

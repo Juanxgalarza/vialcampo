@@ -29,6 +29,9 @@ function resolveSiteUrl(): string | null {
   const configuredUrl = safeExternalUrl(readValue("VIALCAMPO_SITE_URL"));
   if (configuredUrl) return configuredUrl.replace(/\/$/, "");
 
+  const verifiedUrl = safeExternalUrl(verifiedBusiness.siteUrl);
+  if (verifiedUrl) return verifiedUrl.replace(/\/$/, "");
+
   const vercelProductionHost = readValue("VERCEL_PROJECT_PRODUCTION_URL");
   if (!vercelProductionHost) return null;
   return safeExternalUrl(`https://${vercelProductionHost}`)?.replace(/\/$/, "") ?? null;
