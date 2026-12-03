@@ -32,6 +32,33 @@ import { products, services } from "@/content/site";
 export const dynamic = "force-dynamic";
 
 const featuredProducts = products.filter((product) => product.featured).slice(0, 4);
+const faqItems = [
+  {
+    question: "¿VIALCAMPO 44 es servicio oficial VIGIA?",
+    answer:
+      "Sí. Atendemos consultas por sistemas VIGIA, revisión, calibración, instalación y repuestos según la aplicación real de cada unidad.",
+  },
+  {
+    question: "¿Qué datos necesito para consultar por un repuesto?",
+    answer:
+      "Marca, modelo y año del vehículo, más el código o una foto de la pieza cuando esté disponible. Con esos datos verificamos compatibilidad antes de cotizar.",
+  },
+  {
+    question: "¿Dónde está el taller?",
+    answer:
+      "Estamos en Av. 44 3017, Lisandro Olmos, La Plata, Provincia de Buenos Aires.",
+  },
+  {
+    question: "¿Cuál es el horario de atención?",
+    answer:
+      "Atendemos de lunes a viernes de 8:30 a 18:00 hs. y los sábados de 8:30 a 12:30 hs.",
+  },
+  {
+    question: "¿El catálogo muestra precios?",
+    answer:
+      "No publicamos precios genéricos. Primero confirmamos aplicación, disponibilidad y condición para ofrecer una respuesta útil y evitar una pieza incorrecta.",
+  },
+];
 
 export default function HomePage() {
   const heroContactHref = whatsappHref() ?? "#contacto";
@@ -45,22 +72,89 @@ export default function HomePage() {
     whatsappHref: whatsappHref(service.name),
     emailHref: emailHref(service.name),
   }));
-  const structuredData = isPublicationReady
+  const structuredData = isPublicationReady && business.siteUrl
     ? {
         "@context": "https://schema.org",
-        "@type": "AutoRepair",
-        name: business.displayName,
-        url: business.siteUrl,
-        telephone: business.whatsappE164 ? `+${business.whatsappE164}` : undefined,
-        email: business.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: business.address,
-          addressLocality: business.locality,
-          addressCountry: "AR",
-        },
-        image: `${business.siteUrl}/assets/site/hero/hero-taller-desktop.webp`,
-        hasMap: business.mapsUrl,
+        "@graph": [
+          {
+            "@type": "AutoRepair",
+            "@id": `${business.siteUrl}/#taller`,
+            name: business.displayName,
+            description:
+              "Servicio oficial VIGIA, mecánica y repuestos para camiones, maquinaria y vehículos de trabajo en La Plata.",
+            url: business.siteUrl,
+            logo: `${business.siteUrl}/assets/brand/vialcampo44/vialcampo44-wordmark-color.png`,
+            image: [
+              `${business.siteUrl}/assets/site/hero/hero-taller-desktop.webp`,
+              `${business.siteUrl}/assets/site/services/mecanica-integral.webp`,
+              `${business.siteUrl}/assets/site/services/neumaticos.webp`,
+            ],
+            telephone: business.whatsappE164 ? `+${business.whatsappE164}` : undefined,
+            email: business.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: business.address,
+              addressLocality: business.locality,
+              addressRegion: business.province,
+              postalCode: business.postalCode,
+              addressCountry: "AR",
+            },
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: business.latitude,
+              longitude: business.longitude,
+            },
+            hasMap: business.mapsUrl,
+            areaServed: [
+              { "@type": "City", name: "La Plata" },
+              { "@type": "Place", name: "Lisandro Olmos" },
+            ],
+            brand: { "@type": "Brand", name: "VIGIA" },
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                opens: "08:30",
+                closes: "18:00",
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: "Saturday",
+                opens: "08:30",
+                closes: "12:30",
+              },
+            ],
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Servicios de VIALCAMPO 44",
+              itemListElement: services.map((service) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: service.name,
+                  description: service.summary,
+                },
+              })),
+            },
+          },
+          {
+            "@type": "WebSite",
+            "@id": `${business.siteUrl}/#website`,
+            url: business.siteUrl,
+            name: business.displayName,
+            inLanguage: "es-AR",
+            publisher: { "@id": `${business.siteUrl}/#taller` },
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `${business.siteUrl}/#preguntas-frecuentes`,
+            mainEntity: faqItems.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+          },
+        ],
       }
     : null;
   return (
@@ -202,6 +296,7 @@ export default function HomePage() {
                 key={product.id}
                 product={product}
                 contactHref={whatsappHref() ?? "#contacto"}
+                detailHref={`/catalogo/${product.slug}`}
               />
             ))}
           </div>
@@ -238,6 +333,27 @@ export default function HomePage() {
             <div className="about-points">
               <span><BadgeCheck aria-hidden="true" /> Aplicación verificada</span>
               <span><Settings2 aria-hidden="true" /> Diagnóstico antes de intervenir</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section" id="preguntas-frecuentes">
+          <div className="page-shell faq-layout">
+            <div className="faq-heading">
+              <p className="eyebrow">Preguntas frecuentes</p>
+              <h2>Antes de traer la unidad.</h2>
+              <p>
+                Información práctica para consultas de mecánica, sistemas VIGIA y
+                repuestos en La Plata.
+              </p>
+            </div>
+            <div className="faq-list">
+              {faqItems.map((item) => (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

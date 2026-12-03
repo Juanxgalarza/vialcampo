@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { business, isPublicationReady } from "@/content/business";
+import { business, isIndexableDeployment } from "@/content/business";
 
 export const dynamic = "force-dynamic";
 
 export default function robots(): MetadataRoute.Robots {
-  if (!isPublicationReady || !business.siteUrl) {
+  if (!isIndexableDeployment || !business.siteUrl) {
     return {
       rules: { userAgent: "*", disallow: "/" },
     };

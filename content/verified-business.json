@@ -4,10 +4,13 @@
   "phoneDisplay": "221 223-3676",
   "openingHours": "Lunes a viernes: 8:30–18:00 hs. · Sábados: 8:30–12:30 hs.",
   "email": "Vialcampo44@gmail.com",
-  "addressDisplay": "Av. 44 3011, La Plata",
-  "address": "Av. 44 3011, B1901GPA",
+  "addressDisplay": "Av. 44 3017, La Plata",
+  "address": "Av. 44 3017",
+  "postalCode": "B1901GPA",
   "locality": "Lisandro Olmos",
   "province": "Buenos Aires",
+  "latitude": -34.9562414,
+  "longitude": -58.0057273,
   "mapsUrl": "https://maps.app.goo.gl/7UE9Nbu5hMh69ETz8",
   "mapsEmbedUrl": "https://www.google.com/maps?q=-34.9562414,-58.0057273&z=18&output=embed"
 }

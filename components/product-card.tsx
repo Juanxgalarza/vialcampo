@@ -6,10 +6,12 @@ import type { Product } from "@/content/site";
 export function ProductCard({
   product,
   contactHref = "/#contacto",
+  detailHref,
   onSelect,
 }: {
   product: Product;
   contactHref?: string;
+  detailHref?: string;
   onSelect?: () => void;
 }) {
   const isExternalContact = contactHref.startsWith("https://");
@@ -36,6 +38,10 @@ export function ProductCard({
           <span className="product-action">
             Ver información <ArrowUpRight aria-hidden="true" size={18} />
           </span>
+        ) : detailHref ? (
+          <Link className="product-action" href={detailHref}>
+            Ver ficha completa <ArrowUpRight aria-hidden="true" size={18} />
+          </Link>
         ) : (
           <Link
             className="product-action"

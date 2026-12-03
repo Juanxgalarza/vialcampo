@@ -2,6 +2,7 @@
 
 import { Mail, MessageCircle, X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 export type InquiryModalItem = {
@@ -13,6 +14,7 @@ export type InquiryModalItem = {
   details: string[];
   whatsappHref: string | null;
   emailHref: string | null;
+  detailHref?: string;
 };
 
 export function InquiryModal({
@@ -117,6 +119,11 @@ export function InquiryModal({
               <a className="inquiry-modal-email" href={item.emailHref}>
                 <Mail aria-hidden="true" /> Email
               </a>
+            )}
+            {item.detailHref && (
+              <Link className="inquiry-modal-detail" href={item.detailHref}>
+                Ver ficha completa
+              </Link>
             )}
           </div>
         </div>

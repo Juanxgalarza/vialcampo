@@ -25,6 +25,15 @@ function safeExternalUrl(value: string | null, allowedHosts?: string[]): string 
   }
 }
 
+function resolveSiteUrl(): string | null {
+  const configuredUrl = safeExternalUrl(readValue("VIALCAMPO_SITE_URL"));
+  if (configuredUrl) return configuredUrl.replace(/\/$/, "");
+
+  const vercelProductionHost = readValue("VERCEL_PROJECT_PRODUCTION_URL");
+  if (!vercelProductionHost) return null;
+  return safeExternalUrl(`https://${vercelProductionHost}`)?.replace(/\/$/, "") ?? null;
+}
+
 const whatsappDigits = normalizeWhatsapp(
   readValue("VIALCAMPO_WHATSAPP_E164") ?? verifiedBusiness.whatsappE164,
 );
@@ -36,8 +45,11 @@ export const business = {
   email: readValue("VIALCAMPO_EMAIL") ?? verifiedBusiness.email,
   addressDisplay: verifiedBusiness.addressDisplay,
   address: readValue("VIALCAMPO_ADDRESS") ?? verifiedBusiness.address,
+  postalCode: verifiedBusiness.postalCode,
   locality: readValue("VIALCAMPO_LOCALITY") ?? verifiedBusiness.locality,
   province: verifiedBusiness.province,
+  latitude: verifiedBusiness.latitude,
+  longitude: verifiedBusiness.longitude,
   openingHours: readValue("VIALCAMPO_OPENING_HOURS") ?? verifiedBusiness.openingHours,
   mapsUrl: safeExternalUrl(
     readValue("VIALCAMPO_MAPS_URL") ?? verifiedBusiness.mapsUrl,
@@ -47,7 +59,8 @@ export const business = {
     readValue("VIALCAMPO_MAPS_EMBED_URL") ?? verifiedBusiness.mapsEmbedUrl,
     ["google.com"],
   ),
-  siteUrl: safeExternalUrl(readValue("VIALCAMPO_SITE_URL")),
+  siteUrl: resolveSiteUrl(),
+  googleSiteVerification: readValue("GOOGLE_SITE_VERIFICATION"),
 };
 
 export const hasVerifiedContact = Boolean(
@@ -71,6 +84,12 @@ export const isPublicationReady = Boolean(
   business.mapsUrl &&
   business.mapsEmbedUrl &&
   business.siteUrl,
+);
+
+export const isIndexableDeployment = Boolean(
+  isPublicationReady &&
+  process.env.VERCEL_ENV !== "preview" &&
+  process.env.VERCEL_ENV !== "development",
 );
 
 const defaultContactMessage = "Hola, vengo del sitio web, quiero hacer una consulta.";

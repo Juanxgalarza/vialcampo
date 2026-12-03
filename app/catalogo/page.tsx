@@ -4,13 +4,26 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 import { CatalogClient } from "@/components/catalog-client";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { emailHref, whatsappHref } from "@/content/business";
+import { business, emailHref, whatsappHref } from "@/content/business";
 import { products } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Catálogo de repuestos",
+  title: "Repuestos VIGIA y sistemas para vehículos de trabajo",
   description:
-    "Catálogo técnico de sistemas y repuestos. Consultá compatibilidad y disponibilidad antes de cotizar.",
+    "Catálogo de repuestos VIGIA, calibración de neumáticos, protección de motor y sistemas para flotas en La Plata.",
+  alternates: business.siteUrl
+    ? { canonical: `${business.siteUrl}/catalogo` }
+    : undefined,
+  openGraph: {
+    title: "Repuestos VIGIA y sistemas | VIALCAMPO 44",
+    description:
+      "Consultá repuestos y sistemas para camiones, maquinaria y vehículos de trabajo en La Plata.",
+    type: "website",
+    url: business.siteUrl ? `${business.siteUrl}/catalogo` : undefined,
+    images: business.siteUrl
+      ? [{ url: `${business.siteUrl}/assets/site/catalog/panel-nm344.webp`, alt: "Repuestos VIGIA en VIALCAMPO 44" }]
+      : undefined,
+  },
 };
 
 type CatalogPageProps = {
@@ -29,8 +42,37 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
       }];
     }),
   );
+  const catalogJsonLd = business.siteUrl
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Catálogo técnico de VIALCAMPO 44",
+        url: `${business.siteUrl}/catalogo`,
+        itemListElement: products.map((product, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${business.siteUrl}/catalogo/${product.slug}`,
+          item: {
+            "@type": "Product",
+            name: product.name,
+            sku: product.sku,
+            brand: { "@type": "Brand", name: product.brand },
+            image: `${business.siteUrl}${product.image}`,
+            description: product.summary,
+          },
+        })),
+      }
+    : null;
   return (
     <>
+      {catalogJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(catalogJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <SiteHeader />
       <main className="catalog-page">
         <section className="catalog-hero">

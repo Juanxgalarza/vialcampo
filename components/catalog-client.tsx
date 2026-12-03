@@ -174,6 +174,7 @@ export function CatalogClient({
           ],
           whatsappHref: productContacts[selectedProduct.id]?.whatsappHref ?? null,
           emailHref: productContacts[selectedProduct.id]?.emailHref ?? null,
+          detailHref: `/catalogo/${selectedProduct.slug}`,
         } : null}
         onClose={closeModal}
       />
