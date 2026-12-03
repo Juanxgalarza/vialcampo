@@ -1,0 +1,71 @@
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import type { Product } from "@/content/site";
+
+export function ProductCard({
+  product,
+  contactHref = "/#contacto",
+  onSelect,
+}: {
+  product: Product;
+  contactHref?: string;
+  onSelect?: () => void;
+}) {
+  const isExternalContact = contactHref.startsWith("https://");
+  const content = (
+    <>
+      <div className="product-media">
+        <Image
+          src={product.image}
+          alt={product.imageAlt}
+          fill
+          sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 320px"
+        />
+        <span className="product-brand">{product.brand}</span>
+      </div>
+      <div className="product-body">
+        <p className="product-code">Código · {product.sku}</p>
+        <h3>{product.name}</h3>
+        <p>{product.summary}</p>
+        <div className="product-meta">
+          <span>{product.categoryLabel}</span>
+          <span>{product.applicationLabel}</span>
+        </div>
+        {onSelect ? (
+          <span className="product-action">
+            Ver información <ArrowUpRight aria-hidden="true" size={18} />
+          </span>
+        ) : (
+          <Link
+            className="product-action"
+            href={contactHref}
+            target={isExternalContact ? "_blank" : undefined}
+            rel={isExternalContact ? "noreferrer" : undefined}
+          >
+            Consultar disponibilidad <ArrowUpRight aria-hidden="true" size={18} />
+          </Link>
+        )}
+      </div>
+    </>
+  );
+
+  if (onSelect) {
+    return (
+      <button
+        className="product-card product-card-button"
+        type="button"
+        aria-haspopup="dialog"
+        onClick={onSelect}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <article className="product-card">
+      {content}
+    </article>
+  );
+}

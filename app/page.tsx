@@ -3,6 +3,7 @@ import {
   BadgeCheck,
   CircleGauge,
   Clock3,
+  Mail,
   MapPin,
   MessageCircle,
   Route,
@@ -14,10 +15,13 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { ContactToast } from "@/components/contact-toast";
+import { ServiceCards } from "@/components/service-cards";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
   business,
+  emailHref,
   hasVerifiedContact,
   hasVerifiedLocation,
   isPublicationReady,
@@ -30,7 +34,17 @@ export const dynamic = "force-dynamic";
 const featuredProducts = products.filter((product) => product.featured).slice(0, 4);
 
 export default function HomePage() {
-  const heroContactHref = whatsappHref("hero") ?? "#contacto";
+  const heroContactHref = whatsappHref() ?? "#contacto";
+  const toastWhatsappHref = whatsappHref();
+  const toastEmailHref = emailHref();
+  const contactWhatsappHref = whatsappHref();
+  const contactEmailHref = emailHref();
+  const vigiaWhatsappHref = whatsappHref() ?? "#contacto";
+  const serviceCards = services.map((service) => ({
+    ...service,
+    whatsappHref: whatsappHref(service.name),
+    emailHref: emailHref(service.name),
+  }));
   const structuredData = isPublicationReady
     ? {
         "@context": "https://schema.org",
@@ -60,6 +74,7 @@ export default function HomePage() {
         />
       )}
       <SiteHeader />
+      <ContactToast emailHref={toastEmailHref} whatsappHref={toastWhatsappHref} />
       <main>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -129,26 +144,7 @@ export default function HomePage() {
               continuidad operativa de cada vehículo.
             </p>
           </div>
-          <div className="service-grid">
-            {services.map((service, index) => (
-              <article className={`service-card service-card-${index + 1}`} key={service.id}>
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  sizes="(max-width: 760px) 94vw, 50vw"
-                />
-                <div className="service-overlay">
-                  <div className="service-tags">
-                    {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                  <h3>{service.name}</h3>
-                  <p>{service.summary}</p>
-                  <Link href="#contacto">Consultar servicio <ArrowRight aria-hidden="true" size={18} /></Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ServiceCards services={serviceCards} />
         </section>
 
         <section className="vigia-section" id="vigia">
@@ -178,7 +174,7 @@ export default function HomePage() {
                 <li><Wrench aria-hidden="true" /> Revisión y servicio del sistema</li>
               </ul>
               <div className="vigia-actions">
-                <Link className="button button-light" href="#contacto">Consultar por VIGIA</Link>
+                <Link className="button button-light" href={vigiaWhatsappHref} target="_blank" rel="noreferrer">Consultar por VIGIA</Link>
                 <Link className="text-link-light" href="/catalogo?category=calibracion">
                   Ver repuestos <ArrowRight aria-hidden="true" size={18} />
                 </Link>
@@ -201,7 +197,13 @@ export default function HomePage() {
             Sin precios genéricos: confirmamos compatibilidad, disponibilidad y condición antes de cotizar.
           </p>
           <div className="product-grid">
-            {featuredProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+            {featuredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                contactHref={whatsappHref() ?? "#contacto"}
+              />
+            ))}
           </div>
         </section>
 
@@ -273,23 +275,50 @@ export default function HomePage() {
               <p>{hasVerifiedContact
                 ? "Elegí el canal que prefieras o acercate al taller dentro del horario de atención."
                 : hasVerifiedLocation
-                  ? "La ubicación ya está confirmada. Los canales oficiales y los horarios se incorporarán cuando sean verificados por VIALCAMPO 44."
+                  ? business.whatsappE164
+                    ? "Escribinos por WhatsApp o email, o acercate al taller. Los horarios se publicarán cuando estén verificados."
+                    : business.email
+                      ? "Escribinos por email o acercate al taller. WhatsApp y los horarios se publicarán cuando estén verificados."
+                    : "La ubicación ya está confirmada. Los canales oficiales y los horarios se incorporarán cuando sean verificados por VIALCAMPO 44."
                   : "Los canales oficiales, la dirección y los horarios se incorporarán cuando sean confirmados por VIALCAMPO 44."
               }</p>
+              <div className="contact-channel-actions" aria-label="Canales para realizar una consulta">
+                {contactWhatsappHref && (
+                  <a className="contact-channel contact-channel-whatsapp" href={contactWhatsappHref} target="_blank" rel="noreferrer">
+                    <MessageCircle aria-hidden="true" /> Escribir por WhatsApp
+                  </a>
+                )}
+                {contactEmailHref && (
+                  <a className="contact-channel contact-channel-email" href={contactEmailHref}>
+                    <Mail aria-hidden="true" /> Enviar un email
+                  </a>
+                )}
+              </div>
               {!hasVerifiedContact && (
                 <div className="pending-contact" role="status">
                   <span>PENDIENTE_DE_CONTENIDO</span>
                   <p>{hasVerifiedLocation
-                    ? "No publicamos teléfonos ni horarios sin verificar."
+                    ? business.whatsappE164
+                      ? "Los horarios se publicarán cuando estén verificados."
+                      : "No publicamos teléfonos ni horarios sin verificar."
                     : "No publicamos teléfonos, direcciones ni horarios sin verificar."
                   }</p>
                 </div>
               )}
               <dl className="contact-data">
-                <div><dt><MessageCircle /> WhatsApp</dt><dd>{business.phoneDisplay ?? business.whatsappE164 ?? "A confirmar"}</dd></div>
+                <div>
+                  <dt><MessageCircle /> WhatsApp</dt>
+                  <dd>
+                    {contactWhatsappHref ? (
+                      <a href={contactWhatsappHref} target="_blank" rel="noreferrer">
+                        {business.phoneDisplay ?? business.whatsappE164}
+                      </a>
+                    ) : "A confirmar"}
+                  </dd>
+                </div>
                 <div><dt><MapPin /> Dirección</dt><dd>{business.addressDisplay || "A confirmar"}</dd></div>
                 <div><dt><Clock3 /> Horarios</dt><dd>{business.openingHours ?? "A confirmar"}</dd></div>
-                {business.email && <div><dt>Correo</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd></div>}
+                {business.email && <div><dt><Mail /> Correo</dt><dd><a href={contactEmailHref ?? `mailto:${business.email}`}>{business.email}</a></dd></div>}
               </dl>
             </div>
           </div>

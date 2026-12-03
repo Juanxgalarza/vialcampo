@@ -1,0 +1,7 @@
+.git
+.next
+node_modules
+artifacts
+public/assets/source
+*.zip
+*.log

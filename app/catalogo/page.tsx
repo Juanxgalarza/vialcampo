@@ -4,6 +4,8 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 import { CatalogClient } from "@/components/catalog-client";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { emailHref, whatsappHref } from "@/content/business";
+import { products } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Catálogo de repuestos",
@@ -17,6 +19,16 @@ type CatalogPageProps = {
 
 export default async function CatalogPage({ searchParams }: CatalogPageProps) {
   const params = await searchParams;
+  const catalogWhatsappHref = whatsappHref() ?? "/#contacto";
+  const productContacts = Object.fromEntries(
+    products.map((product) => {
+      const topic = `${product.name} (${product.sku})`;
+      return [product.id, {
+        whatsappHref: whatsappHref(topic),
+        emailHref: emailHref(topic),
+      }];
+    }),
+  );
   return (
     <>
       <SiteHeader />
@@ -36,6 +48,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
         </section>
         <section className="section page-shell">
           <CatalogClient
+            productContacts={productContacts}
             initial={{
               q: params.q ?? "",
               category: params.category ?? "",
@@ -49,7 +62,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
               <p className="eyebrow eyebrow-light">¿No aparece la pieza?</p>
               <h2>Una foto y el código pueden ser suficientes.</h2>
             </div>
-            <Link className="button button-light" href="/#contacto">
+            <Link className="button button-light" href={catalogWhatsappHref} target="_blank" rel="noreferrer">
               <MessageCircle aria-hidden="true" size={20} /> Consultar
             </Link>
           </div>

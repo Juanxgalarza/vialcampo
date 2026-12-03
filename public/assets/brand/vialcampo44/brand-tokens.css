@@ -1,0 +1,14 @@
+:root {
+  /* Paleta principal muestreada del wordmark oficial suministrado. */
+  --vialcampo-blue: #004474;
+  --vialcampo-green: #006420;
+
+  /* Paleta muestreada de la variante compacta VC44. */
+  --vialcampo-compact-blue: #005080;
+  --vialcampo-compact-green: #007004;
+
+  /* Neutros sugeridos para la futura interfaz. */
+  --vialcampo-ink: #171a1d;
+  --vialcampo-surface: #ffffff;
+  --vialcampo-surface-muted: #f3f5f4;
+}
