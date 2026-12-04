@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Mail, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,14 +24,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
 
-  const title = `${product.name} ${product.brand} en La Plata`;
-  const description = `${product.summary} Consultá compatibilidad y disponibilidad en VIALCAMPO 44, servicio técnico en La Plata.`;
+  const title = product.seo?.title ?? `${product.name} ${product.brand} en La Plata`;
+  const description = product.seo?.description
+    ?? `${product.summary} Consultá compatibilidad y disponibilidad en VIALCAMPO 44, servicio técnico en La Plata.`;
   const url = business.siteUrl ? `${business.siteUrl}/catalogo/${product.slug}` : undefined;
   const image = business.siteUrl ? `${business.siteUrl}${product.image}` : undefined;
 
   return {
     title,
     description,
+    keywords: product.seo?.keywords,
     alternates: url ? { canonical: url } : undefined,
     openGraph: {
       title: `${title} | VIALCAMPO 44`,
@@ -70,11 +72,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
             "@id": `${pageUrl}#product`,
             name: product.name,
             sku: product.sku,
+            model: product.sku,
             brand: { "@type": "Brand", name: product.brand },
             category: product.categoryLabel,
             description: product.summary,
             image: `${business.siteUrl}${product.image}`,
             url: pageUrl,
+            additionalProperty: product.specifications?.map((specification) => ({
+              "@type": "PropertyValue",
+              name: specification.label,
+              value: specification.value,
+            })),
           },
           {
             "@type": "BreadcrumbList",
@@ -101,7 +109,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <SiteHeader />
       <main className="product-page">
         <section className="product-detail page-shell">
-          <div className="product-detail-media">
+          <div className={`product-detail-media${product.imageFit === "cover" ? " product-detail-media-cover" : ""}`}>
             <Image
               src={product.image}
               alt={product.imageAlt}
@@ -139,19 +147,53 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </section>
 
+        {product.features?.length && product.specifications?.length ? (
+          <section className="product-technical page-shell" aria-labelledby="product-technical-title">
+            <div className="product-technical-heading">
+              <p className="eyebrow">Ficha técnica {product.brand}</p>
+              <h2 id="product-technical-title">Datos para evaluar la aplicación.</h2>
+              <p>
+                La versión, la alimentación y el montaje se confirman sobre la unidad antes de cotizar.
+              </p>
+            </div>
+            <div className="product-technical-layout">
+              <div className="product-feature-panel">
+                <h3>Tecnología y uso</h3>
+                <ul>
+                  {product.features.map((feature) => (
+                    <li key={feature}>
+                      <CheckCircle2 aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="product-spec-panel">
+                <h3>Especificaciones</h3>
+                <dl>
+                  {product.specifications.map((specification) => (
+                    <div key={specification.label}>
+                      <dt>{specification.label}</dt>
+                      <dd>{specification.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>Valores informados por el fabricante; pueden variar según versión e instalación.</p>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         <section className="product-seo-copy">
           <div className="page-shell product-seo-grid">
             <div>
               <p className="eyebrow eyebrow-light">Asesoramiento técnico en La Plata</p>
-              <h2>La pieza correcta para la aplicación correcta.</h2>
+              <h2>{product.seo?.heading ?? "La pieza correcta para la aplicación correcta."}</h2>
             </div>
             <div>
-              <p>
-                En VIALCAMPO 44 trabajamos con sistemas y repuestos para camiones,
-                maquinaria, flotas y vehículos de trabajo. Para confirmar este producto
-                solicitamos marca, modelo, año y, cuando corresponde, una foto de la unidad
-                o del componente instalado.
-              </p>
+              {(product.seo?.paragraphs ?? [
+                "En VIALCAMPO 44 trabajamos con sistemas y repuestos para camiones, maquinaria, flotas y vehículos de trabajo. Para confirmar este producto solicitamos marca, modelo, año y, cuando corresponde, una foto de la unidad o del componente instalado.",
+              ]).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <p>
                 El taller está ubicado en {business.addressDisplay}, con atención de
                 {` ${business.openingHours}`}

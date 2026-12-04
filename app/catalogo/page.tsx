@@ -9,16 +9,24 @@ import { business, emailHref, whatsappHref } from "@/content/business";
 import { products } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Repuestos VIGIA y sistemas para vehículos de trabajo",
+  title: "Repuestos VIGIA, aires VIESA y sistemas para vehículos",
   description:
-    "Catálogo de repuestos VIGIA, calibración de neumáticos, protección de motor y sistemas para flotas en La Plata.",
+    "Catálogo de repuestos VIGIA, aires acondicionados VIESA R26 y XT6, protección de motor y sistemas para vehículos de trabajo en La Plata.",
+  keywords: [
+    "repuestos VIGIA La Plata",
+    "aire acondicionado VIESA",
+    "VIESA R26",
+    "VIESA XT6",
+    "equipamiento para camiones",
+    "climatización maquinaria agrícola",
+  ],
   alternates: business.siteUrl
     ? { canonical: `${business.siteUrl}/catalogo` }
     : undefined,
   openGraph: {
-    title: "Repuestos VIGIA y sistemas | VIALCAMPO 44",
+    title: "Repuestos VIGIA y aires VIESA | VIALCAMPO 44",
     description:
-      "Consultá repuestos y sistemas para camiones, maquinaria y vehículos de trabajo en La Plata.",
+      "Consultá repuestos, aires acondicionados y sistemas para camiones, maquinaria y vehículos de trabajo en La Plata.",
     type: "website",
     url: business.siteUrl ? `${business.siteUrl}/catalogo` : undefined,
     images: business.siteUrl
@@ -81,10 +89,10 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
             <Link className="back-link" href="/">
               <ArrowLeft aria-hidden="true" size={18} /> Volver al inicio
             </Link>
-            <p className="eyebrow eyebrow-light">Repuestos y sistemas</p>
+            <p className="eyebrow eyebrow-light">Repuestos, equipos y sistemas</p>
             <h1>Catálogo técnico</h1>
             <p>
-              Buscá por nombre, código o aplicación. Verificamos compatibilidad,
+              Buscá por nombre, modelo o aplicación. Verificamos compatibilidad,
               disponibilidad y condición antes de cotizar.
             </p>
           </div>

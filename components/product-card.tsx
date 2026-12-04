@@ -18,7 +18,7 @@ export function ProductCard({
   const isExternalContact = contactHref.startsWith("https://");
   const content = (
     <>
-      <div className="product-media">
+      <div className={`product-media${product.imageFit === "cover" ? " product-media-cover" : ""}`}>
         <Image
           src={product.image}
           alt={product.imageAlt}

@@ -63,6 +63,8 @@ export function CatalogClient({
         product.brand,
         product.categoryLabel,
         product.applicationLabel,
+        ...(product.features ?? []),
+        ...(product.seo?.keywords ?? []),
       ]
         .join(" ")
         .toLocaleLowerCase("es");
@@ -81,7 +83,7 @@ export function CatalogClient({
       <form className="catalog-filters" onSubmit={(event) => event.preventDefault()}>
         <div className="filter-heading">
           <SlidersHorizontal aria-hidden="true" size={20} />
-          <span>Filtrar repuestos</span>
+          <span>Filtrar catálogo</span>
         </div>
         <label className="search-field">
           <span>Buscar por nombre o código</span>
@@ -147,12 +149,12 @@ export function CatalogClient({
         ) : (
           <div className="empty-state">
             <p className="eyebrow">Sin coincidencias</p>
-            <h2>No encontramos un repuesto con esos filtros.</h2>
+            <h2>No encontramos un producto con esos filtros.</h2>
             <p>
               Probá con menos filtros o consultanos enviando una foto y el código de la pieza.
             </p>
             <button className="button" type="button" onClick={resetFilters}>
-              Ver todos los repuestos
+              Ver todo el catálogo
             </button>
           </div>
         )}
@@ -165,13 +167,18 @@ export function CatalogClient({
           tags: [selectedProduct.brand, selectedProduct.sku],
           image: selectedProduct.image,
           summary: selectedProduct.summary,
-          details: [
-            `Código: ${selectedProduct.sku}`,
-            `Marca: ${selectedProduct.brand}`,
-            `Categoría: ${selectedProduct.categoryLabel}`,
-            `Aplicación: ${selectedProduct.applicationLabel}`,
-            "La compatibilidad y disponibilidad se confirman antes de cotizar.",
-          ],
+          details: selectedProduct.features?.length
+            ? [
+                ...selectedProduct.features.slice(0, 4),
+                "La compatibilidad y disponibilidad se confirman antes de cotizar.",
+              ]
+            : [
+                `Código: ${selectedProduct.sku}`,
+                `Marca: ${selectedProduct.brand}`,
+                `Categoría: ${selectedProduct.categoryLabel}`,
+                `Aplicación: ${selectedProduct.applicationLabel}`,
+                "La compatibilidad y disponibilidad se confirman antes de cotizar.",
+              ],
           whatsappHref: productContacts[selectedProduct.id]?.whatsappHref ?? null,
           emailHref: productContacts[selectedProduct.id]?.emailHref ?? null,
           detailHref: `/catalogo/${selectedProduct.slug}`,
